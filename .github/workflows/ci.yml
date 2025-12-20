@@ -27,4 +27,7 @@ jobs:
 
       - name: Run gh aw compile
         run: |
+          set -e
+          echo "Compiling agentic workflows..."
           gh aw compile
+          echo "Compilation completed successfully"
