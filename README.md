@@ -15,7 +15,7 @@ Create these repository secrets based on what features you need:
 
 | When you need this... | Secret to create | Notes |
 |----------------------|------------------|-------|
-| Cross-repo Project Ops / remote GitHub tools | `GH_AW_GITHUB_TOKEN` | PAT or app token with cross-repo access |
+| Cross-repo operations / remote GitHub tools | `GH_AW_GITHUB_TOKEN` | PAT or app token with cross-repo access |
 | Copilot workflows (CLI, engine, agent tasks, etc.) | `COPILOT_GITHUB_TOKEN` | Needs Copilot Requests permission and repo access |
 | Assigning agents/bots to issues or pull requests | `GH_AW_AGENT_TOKEN` | Used by `assign-to-agent` and Copilot assignee/reviewer flows |
 | Any GitHub Projects v2 operations | `GH_AW_PROJECT_GITHUB_TOKEN` | **Required** for `update-project`. Default `GITHUB_TOKEN` cannot access Projects v2 API |
@@ -137,7 +137,8 @@ gh aw init --tokens --engine copilot
 
 **Required permissions:**
 - For User-owned Projects: Classic PAT with `project` scope
-- For Organization-owned Projects: Classic PAT with `project` + `read:org` scopes, OR fine-grained PAT with explicit Organization access + Projects: Read+Write
+- For Organization-owned Projects (option 1): Classic PAT with `project` + `read:org` scopes
+- For Organization-owned Projects (option 2): Fine-grained PAT with explicit Organization access + Projects: Read+Write
 
 ### Security Best Practices
 
@@ -177,7 +178,7 @@ Respond to the user's comment on issue #${{ github.event.issue.number }}:
 Provide a helpful response based on the repository context.
 ```
 
-> **Note**: The `needs.activation.outputs.text` variable is automatically provided by the agentic workflows system. It contains sanitized content from the triggering event (in this case, the comment body) with security protections against @mentions and code injection.
+> **Note**: The `needs.activation.outputs.text` variable is automatically provided by the agentic workflows system. It contains sanitized content from the triggering event (in this case, the comment body) with security protections including @mention neutralization (converts `@user` to `` `@user` ``), bot trigger protection, XML tag safety, and URI filtering.
 
 After creating this workflow file as `.github/workflows/copilot-helper.md` (note: agentic workflows use `.md` files, not `.yml`), compile it:
 
