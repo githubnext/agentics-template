@@ -10,22 +10,22 @@ To use GitHub Agentic Workflows with Copilot, you need to configure a `COPILOT_G
 
 #### Step 1: Create the Token
 
-1. Go to [GitHub Settings → Personal Access Tokens → Fine-grained tokens](https://github.com/settings/personal-access-tokens/new)
-2. Configure the token:
+- [ ] Go to [GitHub Settings → Personal Access Tokens → Fine-grained tokens](https://github.com/settings/personal-access-tokens/new)
+- [ ] Configure the token:
    - **Token name**: "Copilot Agentic Workflows"
    - **Resource owner**: Your user account
    - **Repository access**: Choose "Public repositories" or select specific repos
    - **Permissions**:
      - **Account permissions** → **Copilot Requests**: Access ✅ (Required)
-3. Click **Generate token** and copy the token value
+- [ ] Click **Generate token** and copy the token value
 
 #### Step 2: Add Token to Your Repository
 
-1. Go to your repository → **Settings** → **Secrets and variables** → **Actions**
-2. Click **New repository secret**
-3. Enter the secret name: `COPILOT_GITHUB_TOKEN`
-4. Paste your token value
-5. Click **Add secret**
+- [ ] Go to your repository → **Settings** → **Secrets and variables** → **Actions**
+- [ ] Click **New repository secret**
+- [ ] Enter the secret name: `COPILOT_GITHUB_TOKEN`
+- [ ] Paste your token value
+- [ ] Click **Add secret**
 
 That's it! Your workflows can now use Copilot.
 
@@ -44,8 +44,8 @@ For advanced workflows, you may need additional tokens:
 
 For workflows that need to access multiple repositories:
 
-1. Go to [GitHub Settings → Personal Access Tokens → Fine-grained tokens](https://github.com/settings/personal-access-tokens/new)
-2. Configure the token:
+- [ ] Go to [GitHub Settings → Personal Access Tokens → Fine-grained tokens](https://github.com/settings/personal-access-tokens/new)
+- [ ] Configure the token:
    - **Token name**: "Agentic Workflows Cross-Repo"
    - **Repository access**: "All repositories" or select specific repos
    - **Permissions**:
@@ -53,8 +53,8 @@ For workflows that need to access multiple repositories:
        - **Contents**: Read (minimum) or Read+Write (for creating PRs)
        - **Issues**: Read+Write (for issue operations)
        - **Pull requests**: Read+Write (for PR operations)
-3. Click **Generate token** and copy the token value
-4. Add to repository secrets as `GH_AW_GITHUB_TOKEN`
+- [ ] Click **Generate token** and copy the token value
+- [ ] Add to repository secrets as `GH_AW_GITHUB_TOKEN`
 
 </details>
 
@@ -68,15 +68,15 @@ For workflows that manage GitHub Projects:
 - Fine-grained PATs do **not** work with user-owned Projects
 
 **For Organization-owned Projects:**
-1. Go to [GitHub Settings → Personal Access Tokens → Fine-grained tokens](https://github.com/settings/personal-access-tokens/new)
-2. Configure the token:
+- [ ] Go to [GitHub Settings → Personal Access Tokens → Fine-grained tokens](https://github.com/settings/personal-access-tokens/new)
+- [ ] Configure the token:
    - **Token name**: "Agentic Workflows Projects"
    - **Repository access**: Select specific repos or "All repositories"
    - **Organization permissions** (must be explicitly granted):
      - **Organization access**: Grant to the target organization
      - **Projects**: Read+Write
-3. Click **Generate token** and copy the token value
-4. Add to repository secrets as `GH_AW_PROJECT_GITHUB_TOKEN`
+- [ ] Click **Generate token** and copy the token value
+- [ ] Add to repository secrets as `GH_AW_PROJECT_GITHUB_TOKEN`
 
 </details>
 
@@ -85,8 +85,8 @@ For workflows that manage GitHub Projects:
 
 For workflows that assign Copilot bots to issues or pull requests:
 
-1. Go to [GitHub Settings → Personal Access Tokens → Fine-grained tokens](https://github.com/settings/personal-access-tokens/new)
-2. Configure the token:
+- [ ] Go to [GitHub Settings → Personal Access Tokens → Fine-grained tokens](https://github.com/settings/personal-access-tokens/new)
+- [ ] Configure the token:
    - **Token name**: "Agentic Workflows Agent"
    - **Repository access**: Select specific repos
    - **Permissions**:
@@ -95,8 +95,8 @@ For workflows that assign Copilot bots to issues or pull requests:
        - **Contents**: Write
        - **Issues**: Write
        - **Pull requests**: Write
-3. Click **Generate token** and copy the token value
-4. Add to repository secrets as `GH_AW_AGENT_TOKEN`
+- [ ] Click **Generate token** and copy the token value
+- [ ] Add to repository secrets as `GH_AW_AGENT_TOKEN`
 
 </details>
 
