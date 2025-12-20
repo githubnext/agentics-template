@@ -25,21 +25,7 @@ Create these repository secrets based on what features you need:
 
 Follow these steps to set up GitHub Copilot in your agentic workflows:
 
-#### 1. Install the GitHub Agentic Workflows CLI
-
-```bash
-gh extension install githubnext/gh-aw
-```
-
-If you encounter authentication issues, use the standalone installer:
-
-```bash
-curl -O https://raw.githubusercontent.com/githubnext/gh-aw/main/install-gh-aw.sh
-chmod +x install-gh-aw.sh
-./install-gh-aw.sh
-```
-
-#### 2. Create a Personal Access Token for Copilot
+#### 1. Create a Personal Access Token for Copilot
 
 1. Go to [GitHub Personal Access Tokens settings](https://github.com/settings/personal-access-tokens/new)
 2. Configure the token:
@@ -48,48 +34,24 @@ chmod +x install-gh-aw.sh
    - **Permissions**: Select "Copilot Requests" (required)
 3. Generate the token and copy it
 
-#### 3. Set the Copilot Token as a Repository Secret
+#### 2. Set the Copilot Token as a Repository Secret
 
-Use the CLI to create the secret in your repository:
+Add the token as a repository secret using the GitHub website:
 
-```bash
-# Set COPILOT_GITHUB_TOKEN for the current repository
-gh aw secrets set COPILOT_GITHUB_TOKEN --value "YOUR_COPILOT_PAT"
+1. Go to your repository on GitHub
+2. Click **Settings** > **Secrets and variables** > **Actions**
+3. Click **New repository secret**
+4. Set the name to `COPILOT_GITHUB_TOKEN`
+5. Paste your Personal Access Token in the **Secret** field
+6. Click **Add secret**
 
-# Alternative: Use environment variable
-export MY_COPILOT_TOKEN="YOUR_COPILOT_PAT"
-gh aw secrets set COPILOT_GITHUB_TOKEN --value-from-env MY_COPILOT_TOKEN
+#### 3. (Optional) Configure Additional Tokens
 
-# Alternative: Pipe from stdin
-echo "YOUR_COPILOT_PAT" | gh aw secrets set COPILOT_GITHUB_TOKEN
-```
+If you need additional capabilities, add these tokens as repository secrets following the same steps above:
 
-#### 4. (Optional) Configure Additional Tokens
-
-If you need additional capabilities, configure these tokens:
-
-```bash
-# For cross-repository operations
-gh aw secrets set GH_AW_GITHUB_TOKEN --value "YOUR_PAT"
-
-# For agent assignment operations
-gh aw secrets set GH_AW_AGENT_TOKEN --value "YOUR_AGENT_PAT"
-
-# For GitHub Projects v2 operations
-gh aw secrets set GH_AW_PROJECT_GITHUB_TOKEN --value "YOUR_PROJECT_PAT"
-```
-
-#### 5. Use the Bootstrap Helper
-
-Check which tokens are configured and get recommendations:
-
-```bash
-# Check which recommended token secrets exist
-gh aw secrets bootstrap
-
-# Initialize repository with token checks for specific engine
-gh aw init --tokens --engine copilot
-```
+- **For cross-repository operations**: Create a secret named `GH_AW_GITHUB_TOKEN`
+- **For agent assignment operations**: Create a secret named `GH_AW_AGENT_TOKEN`
+- **For GitHub Projects v2 operations**: Create a secret named `GH_AW_PROJECT_GITHUB_TOKEN`
 
 ### Token Types and Permissions
 
@@ -139,20 +101,6 @@ gh aw init --tokens --engine copilot
 - For User-owned Projects: Classic PAT with `project` scope
 - For Organization-owned Projects (option 1): Classic PAT with `project` + `read:org` scopes
 - For Organization-owned Projects (option 2): Fine-grained PAT with explicit Organization access + Projects: Read+Write
-
-### Security Best Practices
-
-1. **Use least privilege**: Grant tokens only the permissions they need
-2. **Scope permissions at the job level**: Use `permissions:` in your workflow to limit token scope
-   ```yaml
-   permissions:
-     contents: read
-     pull-requests: write
-   ```
-3. **Use fine-grained PATs**: Prefer fine-grained Personal Access Tokens over classic PATs when possible
-4. **Limit repository access**: Only grant access to repositories that need it
-5. **Use GitHub Environments**: For sensitive tokens, use GitHub Environments with required reviewers
-6. **Rotate tokens regularly**: Update your tokens periodically for better security
 
 ### Example Workflow Using Copilot
 
