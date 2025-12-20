@@ -102,46 +102,29 @@ If you need additional capabilities, add these tokens as repository secrets foll
 - For Organization-owned Projects (option 1): Classic PAT with `project` + `read:org` scopes
 - For Organization-owned Projects (option 2): Fine-grained PAT with explicit Organization access + Projects: Read+Write
 
-### Example Workflow Using Copilot
+## Creating Workflows
 
-Here's a simple workflow that uses Copilot to respond to issue comments:
+### Using the Create Agentic Workflow Agent
 
-```yaml
----
-on:
-  issue_comment:
-    types: [created]
-permissions:
-  contents: read
-  issues: write
-engine: copilot
----
+The easiest way to create a new agentic workflow is to use the built-in custom agent:
 
-# Copilot Issue Helper
+1. Go to your repository on GitHub
+2. Click on the **Actions** tab
+3. Click **Create new agentic task**
+4. In the agent selection, choose **create-agentic-workflow**
+5. Describe what you want your workflow to do (e.g., "Create a workflow that triages new issues and adds labels")
+6. The agent will generate the workflow file for you
 
-Respond to the user's comment on issue #${{ github.event.issue.number }}:
+### Debugging and Improving Workflows
 
-"${{ needs.activation.outputs.text }}"
+If you encounter issues with a workflow or want to improve it:
 
-Provide a helpful response based on the repository context.
-```
-
-> **Note**: The `needs.activation.outputs.text` variable is automatically provided by the agentic workflows system. It contains sanitized content from the triggering event (in this case, the comment body) with security protections including @mention neutralization (converts `@user` to `` `@user` ``), bot trigger protection, XML tag safety, and URI filtering.
-
-After creating this workflow file as `.github/workflows/copilot-helper.md` (note: agentic workflows use `.md` files, not `.yml`), compile it:
-
-```bash
-gh aw compile copilot-helper
-```
-
-This will generate `.github/workflows/copilot-helper.lock.yml`, which is the actual GitHub Actions workflow file that will run.
-
-## Next Steps
-
-1. **Explore the documentation**: Check `.github/aw/github-agentic-workflows.md` for comprehensive workflow documentation
-2. **Create your first workflow**: Start with a simple workflow and iterate
-3. **Test in a safe environment**: Use a test repository to experiment
-4. **Monitor usage**: Use `gh aw logs` to track workflow runs and costs
+1. Go to your repository on GitHub
+2. Click on the **Actions** tab
+3. Click **Create new agentic task**
+4. In the agent selection, choose **debug-agentic-workflow**
+5. Provide the GitHub URL to your failed workflow run (e.g., `https://github.com/owner/repo/actions/runs/12345`)
+6. The agent will analyze the logs and suggest fixes or improvements
 
 ## Additional Resources
 
