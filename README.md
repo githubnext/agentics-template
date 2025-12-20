@@ -100,18 +100,6 @@ For workflows that assign Copilot bots to issues or pull requests:
 
 </details>
 
-### Security Best Practices
-
-- **Least privilege**: Only grant the minimum permissions needed for each token
-- **Scope to specific repos**: Use fine-grained tokens with access to only necessary repositories
-- **Use workflow-level permissions**: Restrict `GITHUB_TOKEN` using `permissions:` in your workflows:
-  ```yaml
-  permissions:
-    contents: read
-    issues: write
-  ```
-- **Consider GitHub Apps**: For production workflows, use GitHub App tokens for enhanced security with short-lived, auto-revoked credentials
-
 ## Learn More
 
 - [GitHub Agentic Workflows Documentation](https://githubnext.github.io/gh-aw/)
