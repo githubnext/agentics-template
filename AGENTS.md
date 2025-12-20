@@ -54,18 +54,6 @@ tools:
   agentic-workflows:
 ```
 
-### Manual Compilation (Alternative)
-
-If the MCP tools are not available, you can use the CLI command:
-
-```bash
-# Compile all workflows in .github/workflows/
-gh aw compile
-
-# Compile a specific workflow by name (without .md extension)
-gh aw compile <workflow-name>
-```
-
 ### Why Compilation is Required
 
 - Agentic workflows are written in markdown (`.md` files)
@@ -78,7 +66,7 @@ gh aw compile <workflow-name>
 
 ### Fix All Errors
 
-After compiling (using MCP tools or CLI), **fix all errors** before proceeding. Common errors include:
+After compiling using MCP tools, **fix all errors** before proceeding. Common errors include:
 - Invalid YAML frontmatter
 - Missing required fields
 - Incorrect permissions
@@ -90,7 +78,7 @@ Recompile after fixing errors to ensure the workflow compiles successfully.
 ## Getting Started
 
 1. **Create a new workflow**: Use the `create-agentic-workflow` custom agent
-2. **Compile the workflow**: Use the `agentic-workflows` MCP tool's `compile` command (or `gh aw compile` CLI) to generate the `.lock.yml` file
+2. **Compile the workflow**: Use the `agentic-workflows` MCP tool's `compile` command to generate the `.lock.yml` file
 3. **Test the workflow**: Trigger it through the appropriate event (issue, PR, schedule, etc.)
 4. **Debug if needed**: Use the `debug-agentic-workflow` custom agent to troubleshoot
 
@@ -98,4 +86,3 @@ Recompile after fixing errors to ensure the workflow compiles successfully.
 
 - [Main README](README.md) - Repository setup and token configuration
 - [GitHub Agentic Workflows Documentation](https://githubnext.github.io/gh-aw/) - Official online documentation
-- [CLI Documentation](https://githubnext.github.io/gh-aw/setup/cli/) - Command-line interface reference
