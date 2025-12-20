@@ -38,9 +38,25 @@ This repository includes the following custom agents in `.github/agents/`:
 
 **⚠️ CRITICAL**: After creating or modifying any agentic workflow file (`.md` files in `.github/workflows/`), you **MUST** compile it to generate the GitHub Actions YAML file.
 
-### Compilation Command
+### Using the GitHub Agentic Workflows MCP Tools
 
-Run this command after **every** workflow change:
+**AGENTS MUST use the GitHub Agentic Workflows MCP tools to compile workflows.** The `agentic-workflows` MCP server provides tools specifically designed for workflow management:
+
+- **`compile`** - Compile markdown workflows to YAML (`.lock.yml` files)
+- **`status`** - Show status of workflow files in the repository
+- **`logs`** - Download and analyze workflow run logs
+- **`audit`** - Investigate workflow run failures and generate reports
+
+To enable these tools in a workflow, add:
+
+```yaml
+tools:
+  agentic-workflows:
+```
+
+### Manual Compilation (Alternative)
+
+If the MCP tools are not available, you can use the CLI command:
 
 ```bash
 # Compile all workflows in .github/workflows/
@@ -62,19 +78,19 @@ gh aw compile <workflow-name>
 
 ### Fix All Errors
 
-After running `gh aw compile`, **fix all errors** before proceeding. Common errors include:
+After compiling (using MCP tools or CLI), **fix all errors** before proceeding. Common errors include:
 - Invalid YAML frontmatter
 - Missing required fields
 - Incorrect permissions
 - Invalid tool configurations
 - Security violations
 
-Run `gh aw compile` again after fixing errors to ensure the workflow compiles successfully.
+Recompile after fixing errors to ensure the workflow compiles successfully.
 
 ## Getting Started
 
 1. **Create a new workflow**: Use the `create-agentic-workflow` custom agent
-2. **Compile the workflow**: Run `gh aw compile` to generate the `.lock.yml` file
+2. **Compile the workflow**: Use the `agentic-workflows` MCP tool's `compile` command (or `gh aw compile` CLI) to generate the `.lock.yml` file
 3. **Test the workflow**: Trigger it through the appropriate event (issue, PR, schedule, etc.)
 4. **Debug if needed**: Use the `debug-agentic-workflow` custom agent to troubleshoot
 
