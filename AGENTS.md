@@ -42,18 +42,19 @@ The `debug-agentic-workflow` agent is your expert companion for troubleshooting 
 
 You can use the debug agent through GitHub Copilot in your development environment:
 
-1. **Open GitHub Copilot Chat** in your IDE (VS Code, Visual Studio, etc.)
-2. **Reference the agent** using the `@debug-agentic-workflow` mention
-3. **Provide context** about what you want to debug
+1. **Open GitHub Copilot Chat** in your IDE (VS Code, Visual Studio, etc.) or on GitHub.com
+2. **Select the agent** from the agents dropdown at the bottom of the chat panel
+3. **Choose `debug-agentic-workflow`** from the list of available agents
+4. **Provide context** about what you want to debug
 
-**Example invocations:**
+**Example prompts after selecting the agent:**
 
 ```
-@debug-agentic-workflow Help me debug the daily-team-status workflow
+Help me debug the daily-team-status workflow
 
-@debug-agentic-workflow Investigate why this workflow run failed: https://github.com/owner/repo/actions/runs/12345678
+Investigate why this workflow run failed: https://github.com/owner/repo/actions/runs/12345678
 
-@debug-agentic-workflow The issue-triage workflow is not creating labels properly
+The issue-triage workflow is not creating labels properly
 ```
 
 ### Common Debugging Scenarios
@@ -63,9 +64,11 @@ You can use the debug agent through GitHub Copilot in your development environme
 When you have a specific workflow run URL that failed:
 
 ```
-@debug-agentic-workflow Investigate the reason there is a missing tool call in this run: 
+Investigate the reason there is a missing tool call in this run: 
 https://github.com/githubnext/agentics-template/actions/runs/20135841934
 ```
+
+*(After selecting `debug-agentic-workflow` agent from the agents dropdown)*
 
 **What the agent does:**
 1. Extracts the run ID from the URL
@@ -84,8 +87,10 @@ https://github.com/githubnext/agentics-template/actions/runs/20135841934
 When you want to analyze a workflow's recent performance:
 
 ```
-@debug-agentic-workflow Debug the issue-triage workflow
+Debug the issue-triage workflow
 ```
+
+*(After selecting `debug-agentic-workflow` agent from the agents dropdown)*
 
 **What the agent does:**
 1. Asks you to choose between:
@@ -106,8 +111,10 @@ When you want to analyze a workflow's recent performance:
 When a workflow reports missing tools:
 
 ```
-@debug-agentic-workflow Why is my workflow showing "missing tool: web-search" errors?
+Why is my workflow showing "missing tool: web-search" errors?
 ```
+
+*(After selecting `debug-agentic-workflow` agent from the agents dropdown)*
 
 **What the agent does:**
 1. Reviews the workflow's `tools:` configuration
@@ -129,8 +136,10 @@ When a workflow reports missing tools:
 When a workflow is slow or uses too many tokens:
 
 ```
-@debug-agentic-workflow My workflow is timing out and using too many tokens
+My workflow is timing out and using too many tokens
 ```
+
+*(After selecting `debug-agentic-workflow` agent from the agents dropdown)*
 
 **What the agent does:**
 1. Analyzes token usage patterns from logs
@@ -143,8 +152,11 @@ When a workflow is slow or uses too many tokens:
 Let's walk through a complete debugging session:
 
 **1. Start the debug session:**
+
+First, select `debug-agentic-workflow` from the agents dropdown in Copilot Chat, then:
+
 ```
-@debug-agentic-workflow I need help debugging the daily-team-status workflow. 
+I need help debugging the daily-team-status workflow. 
 It's not posting the status updates correctly.
 ```
 
@@ -447,13 +459,13 @@ To use `/q`, you need one of these repository roles:
 2. **Use regularly**: Run `/q` after making workflow changes or when noticing issues
 3. **Review the PR**: Always review the changes before merging
 4. **Provide feedback**: If `/q` misses something, add details to your comment
-5. **Combine with debug agent**: Use `@debug-agentic-workflow` for interactive debugging, `/q` for automated fixes
+5. **Combine with debug agent**: Select `debug-agentic-workflow` agent in Copilot Chat for interactive debugging, use `/q` for automated fixes
 
 ### /q vs debug-agentic-workflow Agent
 
 | Feature | /q Command | debug-agentic-workflow Agent |
 |---------|-----------|------------------------------|
-| **Invocation** | Comment `/q` in issue/PR | Use `@debug-agentic-workflow` in Copilot Chat |
+| **Invocation** | Comment `/q` in issue/PR | Select agent from dropdown in Copilot Chat |
 | **Interaction** | Automated, no interaction | Interactive, guided debugging |
 | **Output** | Creates PR automatically | Provides recommendations for you to implement |
 | **Use Case** | Quick automated fixes | Deep investigation and learning |
@@ -591,8 +603,8 @@ Do you need to fix workflows?
 │     Example: /q Optimize all workflows
 │
 └─ Yes, but I want to understand and control the process
-   └─ Use @debug-agentic-workflow agent in Copilot Chat
-      Example: @debug-agentic-workflow Help me debug issue-triage workflow
+   └─ Select debug-agentic-workflow agent in Copilot Chat
+      Example: Select agent, then type: Help me debug issue-triage workflow
 ```
 
 ### Quick Command Reference
@@ -601,9 +613,9 @@ Do you need to fix workflows?
 |------|---------|-------|
 | Auto-optimize all workflows | `/q` | Issue/PR comment |
 | Auto-fix specific workflow | `/q Fix [workflow-name]` | Issue/PR comment |
-| Interactive debugging | `@debug-agentic-workflow [description]` | Copilot Chat |
-| Debug from URL | `@debug-agentic-workflow Investigate [run-url]` | Copilot Chat |
-| Create new workflow | `@create-agentic-workflow` | Copilot Chat |
+| Interactive debugging | Select `debug-agentic-workflow` agent, then describe issue | Copilot Chat |
+| Debug from URL | Select `debug-agentic-workflow` agent, then provide run URL | Copilot Chat |
+| Create new workflow | Select `create-agentic-workflow` agent | Copilot Chat |
 
 ### Common Debugging Scenarios - Quick Solutions
 

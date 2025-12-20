@@ -18,7 +18,7 @@ To use Copilot in your workflows, configure a GitHub token:
 When your agentic workflows need debugging or optimization:
 
 - **Quick automated fixes**: Comment `/q` in any issue or PR to automatically optimize workflows
-- **Interactive debugging**: Use `@debug-agentic-workflow` in GitHub Copilot Chat for guided troubleshooting
+- **Interactive debugging**: In GitHub Copilot Chat, select `debug-agentic-workflow` from the agents dropdown for guided troubleshooting
 
 See [AGENTS.md](AGENTS.md) for comprehensive debugging guides and examples.
 
