@@ -65,34 +65,13 @@ For workflows that manage GitHub Projects:
 
 ### Adding Tokens to Your Repository
 
-After creating tokens, add them as repository secrets. You can use either the GitHub UI or the CLI:
+After creating tokens, add them as repository secrets:
 
-**Using GitHub UI:**
 1. Go to your repository → **Settings** → **Secrets and variables** → **Actions**
 2. Click **New repository secret**
-3. Enter the secret name and paste your token value
+3. Enter the secret name (e.g., `COPILOT_GITHUB_TOKEN`) and paste your token value
 4. Click **Add secret**
-
-**Using GitHub Agentic Workflows CLI (Recommended):**
-
-```bash
-# Install the gh-aw extension if you haven't already
-gh extension install githubnext/gh-aw
-
-# Add tokens to your repository
-gh aw secrets set COPILOT_GITHUB_TOKEN --value "YOUR_COPILOT_TOKEN"
-gh aw secrets set GH_AW_GITHUB_TOKEN --value "YOUR_CROSS_REPO_TOKEN"
-gh aw secrets set GH_AW_PROJECT_GITHUB_TOKEN --value "YOUR_PROJECT_TOKEN"
-gh aw secrets set GH_AW_AGENT_TOKEN --value "YOUR_AGENT_TOKEN"
-```
-
-### CLI Helpers for Token Management
-
-The GitHub Agentic Workflows CLI provides helpful commands for token management:
-
-- **`gh aw secrets bootstrap`**: Checks which tokens exist and suggests missing ones with scopes
-- **`gh aw init --tokens --engine copilot`**: Initializes repository with token checks for Copilot
-- **`gh aw secrets set <NAME>`**: Creates or updates a repository secret
+5. Repeat for each token you created
 
 ### Security Best Practices
 
