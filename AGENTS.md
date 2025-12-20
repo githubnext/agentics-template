@@ -116,8 +116,12 @@ When a workflow reports missing tools:
 4. Provides exact YAML snippets to add the missing tool
 
 **Common fixes:**
-- Adding tools to the frontmatter: `tools: { web-search: }`
-- Correcting tool names (e.g., `safeoutputs-create_pull_request` → `create_pull_request`)
+- Adding tools to the frontmatter:
+  ```yaml
+  tools:
+    web-search:
+  ```
+- Correcting tool names (e.g., `safe-outputs-create_pull_request` → `create_pull_request`)
 - Enabling safe-outputs configuration
 
 #### Scenario 4: Performance Optimization
@@ -628,5 +632,5 @@ When debugging a workflow, check these in order:
 
 - [Main README](README.md) - Repository setup and token configuration
 - [GitHub Agentic Workflows Documentation](https://githubnext.github.io/gh-aw/) - Official online documentation
-- [Debugging Custom Agent](.github/agents/debug-agentic-workflow.agent.md) - Full agent instructions
-- [Q Workflow Source](.github/workflows/q.md) - /q command implementation
+- [Debug-Agentic-Workflow Agent](.github/agents/debug-agentic-workflow.agent.md) - Full agent instructions
+- [Q Workflow](.github/workflows/q.md) - /q command implementation
