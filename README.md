@@ -177,13 +177,15 @@ Respond to the user's comment on issue #${{ github.event.issue.number }}:
 Provide a helpful response based on the repository context.
 ```
 
-After creating this workflow file (e.g., `.github/workflows/copilot-helper.md`), compile it:
+> **Note**: The `needs.activation.outputs.text` variable is automatically provided by the agentic workflows system. It contains sanitized content from the triggering event (in this case, the comment body) with security protections against @mentions and code injection.
+
+After creating this workflow file as `.github/workflows/copilot-helper.md` (note: agentic workflows use `.md` files, not `.yml`), compile it:
 
 ```bash
 gh aw compile copilot-helper
 ```
 
-This will generate `.github/workflows/copilot-helper.lock.yml` which GitHub Actions will run.
+This will generate `.github/workflows/copilot-helper.lock.yml`, which is the actual GitHub Actions workflow file that will run.
 
 ## Next Steps
 
