@@ -1,0 +1,8 @@
+# Test file to see if CI triggers
+name: test
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "hello"
